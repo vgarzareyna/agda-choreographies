@@ -1,0 +1,5 @@
+name: choreo2
+depend: standard-library
+include: .
+flags: 
+  --without-K
