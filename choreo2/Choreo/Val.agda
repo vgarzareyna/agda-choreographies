@@ -30,3 +30,32 @@ _≟_ {prod A B} (pair a x) (pair b y) with a ≟ b | x ≟ y
 ... | yes refl | yes refl = yes refl 
 ... | no  a≢b  | _        = no λ { refl → a≢b refl }
 ... | _        | no  x≢y  = no λ { refl → x≢y refl }
+
+
+module Operations where
+
+
+  val-not : Val bool → Val bool
+  val-not true  = false 
+  val-not false = true
+
+  val-∧ : Val bool → Val bool → Val bool
+  val-∧ true true = true
+  val-∧ _    _    = false
+
+  val-∨ : Val bool → Val bool → Val bool
+  val-∨ false false = false
+  val-∨ _     _     = true
+
+  val-if : {A : Ty} → Val bool → Val A → Val A → Val A
+  val-if true  x _ = x
+  val-if false _ y = y
+
+  val-pair : {A B : Ty} → Val A → Val B → Val (prod A B)
+  val-pair x y = pair x y
+
+  val-fst : {A B : Ty} → Val (prod A B) → Val A
+  val-fst (pair x y) = x
+
+  val-snd : {A B : Ty} → Val (prod A B) → Val B
+  val-snd (pair x y) = y 
