@@ -3,15 +3,12 @@ module Choreo.Binding where
 open import Choreo.Ty hiding (_≟_)
 open import Choreo.Val renaming (_≟_ to _≟V_)
 open import Choreo.Participant renaming (_≟_ to _≟P_)
+open import Choreo.LocalBinding using (Var)
 
 open import Data.Product
 open import Data.Nat renaming (_≟_ to _≟N_)
 open import Relation.Binary.PropositionalEquality
 open import Relation.Nullary.Decidable
-
-
-Var : Set
-Var = ℕ
 
 Binding : Ty →  Set 
 Binding t = Participant × Var × (Val t)
