@@ -3,3 +3,6 @@ depend: standard-library
 include: .
 flags: 
   --without-K
+-- Turn on `--safe` only on selected modules, or separate Main and
+-- the library into different "libraries"
+  -- --safe
