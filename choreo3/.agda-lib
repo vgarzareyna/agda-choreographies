@@ -1,0 +1,5 @@
+name: choreo1
+depend: standard-library
+include: .
+flags:
+  -- compile-dir=_build
